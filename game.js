@@ -1572,6 +1572,29 @@ function rayAABB(ox, oy, oz, dx, dy, dz, c) {
   }
   return tmin;
 }
+// ray vs a pitched roof's ACTUAL shingle surface (its two slope planes), not the crude
+// bounding box the collider carries. A round that clears the roofline passes over instead
+// of being swallowed by the box — that's what lets a crow perched on the ridge get shot.
+// Returns the nearest t where the ray crosses a shingle within the roof's footprint, else Infinity.
+function rayRoof(ox, oy, oz, dx, dy, dz, c) {
+  const rh = c.roof.rh, sh = c.roof.slopeHalf, k = rh / sh, ridgeTop = c.y0 + rh;
+  const alongX = c.roof.axis === 'x';          // ridge runs along x -> slopes fall off in z
+  let best = Infinity;
+  for (const s of [1, -1]) {                   // the two facing slopes
+    const along = alongX ? (oz - c.z) : (ox - c.x);       // offset from ridge, on the slope axis
+    const alongD = alongX ? dz : dx;
+    const den = dy + s * k * alongD;
+    if (Math.abs(den) < 1e-8) continue;
+    const t = (ridgeTop - oy - s * k * along) / den;
+    if (t <= 0 || t >= best) continue;
+    const hx = ox + dx * t, hz = oz + dz * t;
+    // within the ridge's length, and on this slope's side within one slope's run
+    if (alongX) { if (Math.abs(hx - c.x) > c.hw || (hz - c.z) * s < 0 || (hz - c.z) * s > sh + 1e-4) continue; }
+    else        { if (Math.abs(hz - c.z) > c.hd || (hx - c.x) * s < 0 || (hx - c.x) * s > sh + 1e-4) continue; }
+    best = t;
+  }
+  return best;
+}
 function raySphere(ox, oy, oz, dx, dy, dz, sx, sy, sz, r) {
   const lx = sx - ox, ly = sy - oy, lz = sz - oz;
   const tca = lx * dx + ly * dy + lz * dz;
@@ -3736,7 +3759,10 @@ function fireWeapon() {
 
     let tWall = rayGround(_from.x, _from.y, _from.z, rdx, rdy, rdz, 80);
     for (const c of nearbyColliders(player.pos.x, player.pos.z)) {
-      const t = rayAABB(_from.x, _from.y, _from.z, rdx, rdy, rdz, c);
+      // roofs stop a round on their real pitch, not the box that errs large, so a bird on the
+      // ridge (poking above the roofline) is hittable instead of the box eating the shot
+      const t = c.roof ? rayRoof(_from.x, _from.y, _from.z, rdx, rdy, rdz, c)
+                       : rayAABB(_from.x, _from.y, _from.z, rdx, rdy, rdz, c);
       if (t < tWall) tWall = t;
     }
     let best = null, bestT = Math.min(tWall, 80);
