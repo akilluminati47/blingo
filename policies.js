@@ -489,7 +489,7 @@ requestAnimationFrame(gpPoll);
 // route) opens the overlay straight away
 if(location.hash === '#policies') openPolicies();
 
-// fetch the latest GitHub release to populate the download section on the policies page
+// fetch the latest GitLab release to populate the download section on the policies page
 (async function initDownloads() {
   const verEl = document.getElementById('pdownver');
   const btnExe = document.getElementById('pdown-exe');
@@ -506,7 +506,13 @@ if(location.hash === '#policies') openPolicies();
   const showLoaded = v => { loadedText = 'Loaded: ' + (String(v).startsWith('v') ? v : 'v' + v); renderVerLine(); };
   if (window.BLINGO_VERSION) showLoaded(window.BLINGO_VERSION);
   else window.addEventListener('blingo-version-ready', e => showLoaded(e.detail), { once: true });
-  const CACHE_KEY = 'blingo_release', CACHE_TTL = 300000; // 5 min
+    // GitLab release JSON -> the GitHub-shaped fields this page reads
+  const fromGitLab = d => (d && d.assets && !Array.isArray(d.assets)) ? {
+    tag_name: d.tag_name, name: d.name,
+    html_url: (d._links && d._links.self) || 'https://gitlab.com/akilluminati247/blingo/-/releases',
+    assets: (d.assets.links || []).map(l => ({ name: l.name, browser_download_url: l.direct_asset_url || l.url }))
+  } : d;
+  const CACHE_KEY = 'blingo_release_gl', CACHE_TTL = 300000; // 5 min
   let data = null;
   try {
     const cached = sessionStorage.getItem(CACHE_KEY);
@@ -514,19 +520,19 @@ if(location.hash === '#policies') openPolicies();
   } catch (_) {}
   if (!data) {
     try {
-      // inside Discord the sandbox can't reach api.github.com, so route through
+      // inside Discord the sandbox can't reach gitlab.com, so route through
       // the OAuth worker (URL mapping /api -> blingo-discord-token worker).
       // Direct prefix: /.proxy/api/... doesn't match the mapping and 404s.
       const discord = window.BLINGO_DISCORD && window.BLINGO_DISCORD.sdk;
       const url = discord
         ? '/api/release'
-        : 'https://api.github.com/repos/akilluminati47/blingo/releases/latest';
+        : 'https://gitlab.com/api/v4/projects/akilluminati247%2Fblingo/releases/permalink/latest';
       const res = await fetch(url);
-      if (res.ok) data = await res.json();
+      if (res.ok) data = fromGitLab(await res.json());
     } catch (_) {}
     if (data) try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
   }
-  if (!data) { verEl.textContent = [loadedText, 'Could not reach GitHub — check back later'].filter(Boolean).join('  |  '); return; }
+  if (!data) { verEl.textContent = [loadedText, 'Could not reach GitLab — check back later'].filter(Boolean).join('  |  '); return; }
   latestText = 'Latest: ' + (data.tag_name || data.name || '');
   renderVerLine();
   const assets = data.assets || [];

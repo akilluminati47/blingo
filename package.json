@@ -4,14 +4,14 @@
   "description": "BLINGO - an infinite-map squad zombie shooter. Play as one of six immune blob cousins and save your block.",
   "author": {
     "name": "akilluminati47",
-    "url": "https://github.com/akilluminati47"
+    "url": "https://gitlab.com/akilluminati247"
   },
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "homepage": "https://blingo.pages.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/akilluminati47/blingo.git"
+    "url": "https://gitlab.com/akilluminati247/blingo.git"
   },
   "main": "electron/main.cjs",
   "scripts": {

@@ -17,7 +17,7 @@ The website is always the freshest build and the fastest way to start. Prefer a 
 
 ## Standalone Apps (Windows · Android · iOS)
 
-Download the latest builds from [**GitHub Releases**](https://github.com/akilluminati47/blingo/releases/latest):
+Download the latest builds from [**GitHub Releases**](https://gitlab.com/akilluminati247/blingo/-/releases/permalink/latest):
 
 - **Windows .exe** — guided installer (recommended) or portable single-file — both with desktop GPU tuning for higher framerates, no browser throttling, and native fullscreen
 - **Android .apk** — sideload on your phone or tablet (allow "install unknown apps" when prompted)
@@ -233,6 +233,6 @@ Play with anyone, anywhere. Browser players and standalone app players (Windows,
 
 ## Ownership
 
-**BLINGO** — name, characters, story, artwork, music, and all code — is an original work created and owned by **[akilluminati47](https://github.com/akilluminati47) (AK & Co.)**.
+**BLINGO** — name, characters, story, artwork, music, and all code — is an original work created and owned by **[akilluminati47](https://gitlab.com/akilluminati247) (AK & Co.)**.
 
-Copyright (c) 2026 akilluminati47 (AK & Co.). **All rights reserved.** The source is publicly visible for transparency, but it is not open source — see [LICENSE](LICENSE). Play free at [blingo.pages.dev](https://blingo.pages.dev) or via the official [GitHub Releases](https://github.com/akilluminati47/blingo/releases/latest).
+Copyright (c) 2026 akilluminati47 (AK & Co.). **All rights reserved.** The source is publicly visible for transparency, but it is not open source — see [LICENSE](LICENSE). Play free at [blingo.pages.dev](https://blingo.pages.dev) or via the official [GitHub Releases](https://gitlab.com/akilluminati247/blingo/-/releases/permalink/latest).

@@ -41,17 +41,17 @@ export default {
       return json({ ok: true, service: 'blingo-discord-token' });
     }
 
-    // latest GitHub release info for the policies download section (the Discord
-    // sandbox can't reach api.github.com directly, so the page asks us instead)
+    // latest GitLab release info for the policies download section (the Discord
+    // sandbox can't reach gitlab.com directly, so the page asks us instead)
     if (request.method === 'GET' && path === '/release') {
       const cacheKey = new Request('https://blingo-discord-token.akilluminati47.workers.dev/release');
       const cache = caches.default;
       const cached = await cache.match(cacheKey);
       if (cached) return cached;
-      const gh = await fetch('https://api.github.com/repos/akilluminati47/blingo/releases/latest', {
+      const gh = await fetch('https://gitlab.com/api/v4/projects/akilluminati247%2Fblingo/releases/permalink/latest', {
         headers: { 'User-Agent': 'blingo-discord-token-worker' }
       });
-      if (!gh.ok) return json({ error: 'github fetch failed' }, 502);
+      if (!gh.ok) return json({ error: 'gitlab fetch failed' }, 502);
       const data = await gh.json();
       const res = json(data);
       res.headers.set('Cache-Control', 'public, max-age=300');
