@@ -1,7 +1,7 @@
 /*
  * BLINGO — an infinite-map squad zombie shooter
  * Copyright (c) 2026 akilluminati47 (AK & Co.). All rights reserved.
- * https://blingo.pages.dev — https://github.com/akilluminati47/blingo
+ * https://blingo.pages.dev — https://gitlab.com/akilluminati247/blingo
  *
  * Electron main process: wraps the same web build that ships to
  * blingo.pages.dev, served over a loopback HTTP server so ES modules and
